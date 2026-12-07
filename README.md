@@ -81,6 +81,7 @@ $EDITOR ~/.openclaw/pincer.toml
 ## Quick start
 
 ```sh
+# `keeper` is a skill trigger (skills/keeper/SKILL.md), not a shell binary on PATH
 keeper audit owner/repo      # one-time pass: audit → plan → triage
 keeper run   owner/repo      # continuous orchestration (5-minute cadence)
 python3 tools/pincer_diagnostics.py       # bounded system health snapshot
@@ -111,11 +112,11 @@ Each skill is a standalone `SKILL.md` — readable, forkable, and credited to th
 owner = "alfredjbclaw"
 
 [models]
-mission = "anthropic/claude-opus-4-7"      # plan  — expensive, daily
-goal    = "anthropic/claude-sonnet-4-6"    # triage — mid-tier, hourly
-control = "anthropic/claude-sonnet-4-6"    # orchestrate — mid-tier, every 5m
-agent   = "openai/gpt-5.5"                 # execute — Codex CLI worker
-tool    = "anthropic/claude-haiku-4-5"     # gh/git/test — cheap, per call
+mission = "anthropic/claude-opus-5-5"      # plan  — expensive, daily
+goal    = "anthropic/claude-sonnet-5-5"    # triage — mid-tier, hourly
+control = "anthropic/claude-sonnet-5-5"    # orchestrate — mid-tier, every 5m
+agent   = "openai/gpt-6.2-sol"             # execute — Codex CLI worker
+tool    = "anthropic/claude-haiku-5-5"     # gh/git/test — cheap, per call
 
 [runtime]
 primary  = "codex"            # codex | claude-code

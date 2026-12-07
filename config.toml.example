@@ -7,20 +7,20 @@ owner = "alfredjbclaw"
 
 [models]
 # Mission tier — frontier model, called daily, plans the work.
-mission = "anthropic/claude-opus-4-7"
+mission = "anthropic/claude-opus-5-5"
 
 # Goal tier — mid-tier, called hourly, classifies the live queue against the plan.
-goal = "anthropic/claude-sonnet-4-6"
+goal = "anthropic/claude-sonnet-5-5"
 
 # Control tier — mid-tier, called every 5m, maintains ledger and dispatches workers.
-control = "anthropic/claude-sonnet-4-6"
+control = "anthropic/claude-sonnet-5-5"
 
 # Agent tier — the worker LLM running inside Codex / Claude Code.
 # Provider routing is decided by [runtime].
-agent = "openai/gpt-5.5"
+agent = "openai/gpt-6.2-sol"
 
 # Tool tier — cheapest model, used by individual gh/git/test invocations.
-tool = "anthropic/claude-haiku-4-5"
+tool = "anthropic/claude-haiku-5-5"
 
 [runtime]
 # Worker runtime. Codex is primary by default; fallback is the workspace-local
@@ -69,8 +69,8 @@ default_test = "make test"
 # pre-allocates ~8 GiB. This is now MEMORY-AWARE: pincer will run up to this many
 # VMs in parallel, but only starts another while host free RAM can absorb it
 # (see min_free_gb) — so it uses the box's capacity when idle and backs off when
-# memory is tight, even across multiple pincer processes. Default: 2 (safe on a
-# 48 GiB box: 2×8 = 16 GiB). Raise to 3 if you want more parallelism and watch
+# memory is tight, even across multiple pincer processes. Recommended: 2 (safe on a
+# 48 GiB box: 2×8 = 16 GiB); the code default when this key is unset is 1. Raise to 3 if you want more parallelism and watch
 # the run-log / mem-samples.
 max_concurrent = 2
 
@@ -122,7 +122,7 @@ repro_tests = false
 interpret_failures = true
 
 # Model used to author reproduction tests + interpret failures.
-repro_model = "anthropic/claude-opus-4-8"
+repro_model = "anthropic/claude-opus-5-5"
 
 [prior_art]
 # Optional public prior-art harvesting for worker briefs. Default: off. When

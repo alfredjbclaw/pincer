@@ -1,6 +1,6 @@
 # pincer: rules for builders
 
-Project rules live in `CLAUDE.md`; this file carries the test budget.
+`CLAUDE.md` is only a Spec Kit stub (no project rules); project docs are `README.md`, `DEPLOY.md`, `SELECTION.md`, `BENCH.md`. This file carries the test budget.
 
 ## Tests (~/.openclaw/workspace/memory/decisions/test-budget.md)
 Default check: `python3 -m pytest -q` — measured 4.1s (2026-11-20)

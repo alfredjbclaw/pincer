@@ -75,7 +75,7 @@ python3 tools/parallel_orchestrator.py --repo OWNER/NAME --workdir /clone \
 ```
 
 Cost scales ~linearly with `samples`, and `repro_tests` adds one extra sandbox
-VM run per candidate (serialized — Apple VZ is `max_concurrent=1`). Leave both at
+VM run per candidate (serialized when `[sandbox].max_concurrent = 1`, the code default in `tools/parallel_orchestrator.py`; the live `~/.openclaw/pincer.toml` sets 3, memory-gated by `min_free_gb`). Leave both at
 their defaults for the production maintainer loop; turn them up for SWE-bench.
 
 ## Cost / quality knobs
